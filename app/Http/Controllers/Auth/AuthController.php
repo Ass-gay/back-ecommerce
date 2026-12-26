@@ -85,6 +85,8 @@ class AuthController extends Controller
         // Supprime le jeton actuel dans la base de données Laravel pour révoquer l'accès
         $request->user()->currentAccessToken()->delete();
 
-        return response()->json(null, 204);
+        $msg = 'Déconnexion réussie.';
+
+        return response()->json(['message' => $msg], 200);
     }
 }
